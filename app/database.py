@@ -12,5 +12,11 @@ def conectar_postgres():
     banco = os.getenv("DB_NAME")
 
     url = f"postgresql+psycopg://{usuario}:{senha}@{host}:{porta}/{banco}"
-    create_engine(url)
-    
+    return create_engine(url)
+
+if __name__ == "__main__":
+    engine = conectar_postgres()
+    with engine.connect() as conn:
+        resultado = conn.execute(text("SELECT version();")).fetchone()
+        print("Conecte com sucesso! Versão do PostgreSQL:")
+        print(resultado[0])
