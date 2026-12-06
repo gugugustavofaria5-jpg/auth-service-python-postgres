@@ -11,3 +11,6 @@ def conectar_postgres():
     porta = os.getenv("DB_PORT")
     banco = os.getenv("DB_NAME")
 
+    url = f"postgresql+psycopg://{usuario}:{senha}@{host}:{porta}/{banco}"
+    create_engine(url)
+    
