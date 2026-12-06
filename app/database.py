@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
+# Carrega os dados do arquivo .env
 load_dotenv()
 
 def conectar_postgres():
@@ -14,6 +15,7 @@ def conectar_postgres():
     url = f"postgresql+psycopg://{usuario}:{senha}@{host}:{porta}/{banco}"
     return create_engine(url)
 
+# Teste rápido de conexão
 if __name__ == "__main__":
     engine = conectar_postgres()
     with engine.connect() as conn:
